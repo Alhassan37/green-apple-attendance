@@ -1,0 +1,14 @@
+{
+  "name": "حضور جرين أبل",
+  "short_name": "الحضور",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#F4F7F2",
+  "theme_color": "#0B3B24",
+  "icons": [
+    { "src": "logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

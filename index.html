@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B3B24">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>حضور جرين أبل</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="logo.svg">
+<link rel="apple-touch-icon" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Shown until the employee opens their personal link -->
+<div id="setup" class="setup hidden">
+  <img src="logo.svg" alt="">
+  <h2 id="setupTitle">حضور جرين أبل</h2>
+  <p class="muted">افتح اللينك الخاص بيك اللي وصلك من الإدارة على الواتساب، مرة واحدة بس.
+    بعد كده كل يوم هتصوّر الكود اللي عند الباب بكاميرا موبايلك العادية، وهيتسجل حضورك لوحده.</p>
+</div>
+
+<div id="busy" class="overlay sheet-wrap hidden">
+  <div class="sheet">
+    <div class="done-title">جاري التسجيل…</div>
+    <p class="muted">بنحدد موقعك، ثواني</p>
+  </div>
+</div>
+
+<div id="main" class="app hidden">
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand"><img src="logo.svg" alt=""> جرين أبل</div>
+      <span id="net" class="net">متصل</span>
+    </div>
+    <div class="hello" id="greet">صباح الخير</div>
+    <div class="who" id="who">—</div>
+  </header>
+
+  <div class="clock-card">
+    <div class="clock num" id="clock">--:--</div>
+    <div class="date" id="date"></div>
+    <div class="today-line" id="todayLine"></div>
+  </div>
+
+  <div id="pending" class="pending hidden"></div>
+
+  <div class="actions">
+    <button class="big-btn" id="btnIn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>
+      تسجيل حضور
+    </button>
+    <button class="big-btn out" id="btnOut">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+      تسجيل انصراف
+    </button>
+  </div>
+  <button class="link-btn" id="btnField">أنا في موقع شغل برّه الشركة (مزرعة / عميل)</button>
+
+  <div class="section-title">آخر تسجيلاتك</div>
+  <div class="history" id="history"></div>
+</div>
+
+<!-- Camera scanner -->
+<div id="scanner" class="overlay scanner hidden">
+  <video id="video" playsinline muted></video>
+  <div class="scan-frame"></div>
+  <div class="scan-top" id="scanTitle">وجّه الكاميرا على الكود اللي على الشاشة</div>
+  <div class="scan-bottom">
+    <div class="scan-hint" id="scanHint"></div>
+    <button class="ghost-btn" id="scanCancel">إلغاء</button>
+  </div>
+</div>
+
+<!-- Field check-in form -->
+<div id="fieldSheet" class="overlay sheet-wrap hidden">
+  <div class="sheet">
+    <div class="done-title">تسجيل من موقع شغل</div>
+    <p class="muted" style="margin:6px 0 0;font-size:14px">هيتسجل موقعك والوقت، والإدارة هتراجعه.</p>
+    <div class="field">
+      <label>نوع التسجيل</label>
+      <div class="seg" id="fieldType">
+        <button data-v="in" class="on">حضور</button>
+        <button data-v="out">انصراف</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="fieldNote">انت فين؟ (اسم المزرعة أو العميل)</label>
+      <input id="fieldNote" maxlength="120" placeholder="مثال: مزرعة الحاج محمد - النوبارية">
+    </div>
+    <div class="scan-hint muted" id="fieldGps" style="margin-top:10px"></div>
+    <button class="primary" id="fieldSave">سجّل</button>
+    <button class="secondary" id="fieldCancel">إلغاء</button>
+  </div>
+</div>
+
+<!-- Result -->
+<div id="done" class="overlay sheet-wrap hidden">
+  <div class="sheet">
+    <div class="done-icon" id="doneIcon">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+    </div>
+    <div class="done-title" id="doneTitle"></div>
+    <div class="done-time num" id="doneTime"></div>
+    <div class="muted" id="doneSub"></div>
+    <div class="note-box hidden" id="doneNote"></div>
+    <button class="primary" id="doneOk">تمام</button>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="sync.js"></script>
+<script src="vendor/jsQR.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

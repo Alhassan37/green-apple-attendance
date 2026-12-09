@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B3B24">
+<title>شاشة الحضور — جرين أبل</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  body { background: var(--brand-dark); color: #fff; min-height: 100dvh; overflow: hidden; }
+  .k-wrap { min-height: 100dvh; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6vw; padding: 5vh 7vw; }
+  .k-info .logo { display: flex; align-items: center; gap: 14px; font-size: 22px; font-weight: 600; opacity: .9; }
+  .k-info .logo img { width: 54px; height: 54px; }
+  .k-title { font-size: clamp(28px, 4vw, 52px); font-weight: 700; line-height: 1.25; margin: 5vh 0 2vh; }
+  .k-steps { font-size: clamp(16px, 1.6vw, 22px); opacity: .8; line-height: 2; padding: 0; margin: 0; list-style: none; counter-reset: s; }
+  .k-steps li::before { counter-increment: s; content: counter(s); display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,.14); margin-left: 10px; font-size: 15px; }
+  .k-clock { font-size: clamp(40px, 6vw, 84px); font-weight: 700; margin-top: 5vh; }
+  .k-date { opacity: .7; font-size: 20px; }
+  .k-qr { background: #fff; padding: 22px; border-radius: 28px; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+  .k-qr #qr { width: min(42vw, 70vh); aspect-ratio: 1; }
+  .k-qr #qr svg { width: 100%; height: 100%; display: block; }
+  .k-bar { height: 6px; background: #E3EDE6; border-radius: 99px; overflow: hidden; margin-top: 14px; }
+  .k-bar div { height: 100%; background: var(--brand); border-radius: 99px; transition: width 1s linear; }
+  .k-status { position: fixed; bottom: 14px; left: 18px; font-size: 13px; opacity: .6; }
+  .k-setup { max-width: 560px; margin: 18vh auto; text-align: center; padding: 20px; }
+  @media (max-aspect-ratio: 1/1) {
+    .k-wrap { grid-template-columns: 1fr; text-align: center; gap: 3vh; }
+    .k-info .logo { justify-content: center; }
+    .k-steps { display: none; }
+    .k-qr #qr { width: min(78vw, 52vh); }
+    .k-clock { margin-top: 2vh; }
+  }
+</style>
+</head>
+<body>
+<div id="setupMsg" class="k-setup hidden">
+  <img src="logo.svg" alt="" width="90">
+  <h2>الشاشة دي لسه ما اتربطتش</h2>
+  <p style="opacity:.8">افتح لينك ربط الشاشة من لوحة الإدارة (الإعدادات ← شاشات الحضور) على الجهاز ده مرة واحدة.</p>
+</div>
+
+<div id="kiosk" class="k-wrap hidden">
+  <div class="k-info">
+    <div class="logo"><img src="logo.svg" alt=""> جرين أبل</div>
+    <div class="k-title">امسح الكود عشان<br>تسجّل حضورك أو انصرافك</div>
+    <ol class="k-steps">
+      <li>افتح كاميرا موبايلك العادية</li>
+      <li>وجّهها على الكود ودوس على اللينك اللي يظهر</li>
+      <li>هيتسجل حضورك أو انصرافك لوحده</li>
+    </ol>
+    <div class="k-clock num" id="clock">--:--</div>
+    <div class="k-date" id="date"></div>
+  </div>
+  <div class="k-qr">
+    <div id="qr"></div>
+    <div class="k-bar"><div id="bar"></div></div>
+  </div>
+</div>
+<div class="k-status" id="status"></div>
+
+<script src="config.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="kiosk.js"></script>
+</body>
+</html>
